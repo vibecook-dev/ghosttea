@@ -10,7 +10,7 @@
       "pkg:cargo/ghosttea-font-fixture-ffi@0.16.3"
     ]
   },
-  "cargoLockSha256": "ed333819b7c3c5a08a3263ee24d98acbd78a1ecd6b4caf077543330ffa64a4ca",
+  "cargoLockSha256": "942cbaea409383410a403e7193947b421e879028c3595757aa46d253e736a3b8",
   "components": [
     {
       "ref": "pkg:cargo/anyhow@1.0.103",
@@ -283,7 +283,7 @@
       "dependencies": [
         "pkg:cargo/libc@0.2.186",
         "pkg:cargo/serde@1.0.228",
-        "pkg:cargo/serde_json@1.0.150",
+        "pkg:cargo/serde_json@1.0.157",
         "pkg:cargo/sha2@0.10.9",
         "pkg:cargo/tempfile@3.27.0"
       ]
@@ -312,7 +312,7 @@
         "pkg:cargo/ghosttea-config@0.16.3",
         "pkg:cargo/ghosttea-core@0.16.3",
         "pkg:cargo/ghosttea-text@0.16.3",
-        "pkg:cargo/serde_json@1.0.150"
+        "pkg:cargo/serde_json@1.0.157"
       ]
     },
     {
@@ -323,7 +323,7 @@
       "license": "MIT",
       "dependencies": [
         "pkg:cargo/ghosttea-text@0.16.3",
-        "pkg:cargo/serde_json@1.0.150"
+        "pkg:cargo/serde_json@1.0.157"
       ]
     },
     {
@@ -337,7 +337,7 @@
         "pkg:cargo/fontdb@0.24.0",
         "pkg:cargo/harfrust@0.15.0",
         "pkg:cargo/serde@1.0.228",
-        "pkg:cargo/serde_json@1.0.150",
+        "pkg:cargo/serde_json@1.0.157",
         "pkg:cargo/sha2@0.10.9",
         "pkg:cargo/swash@0.2.9",
         "pkg:cargo/unicode-segmentation@1.13.3",
@@ -353,7 +353,7 @@
       "dependencies": [
         "pkg:cargo/cc@1.2.67",
         "pkg:cargo/serde@1.0.228",
-        "pkg:cargo/serde_json@1.0.150",
+        "pkg:cargo/serde_json@1.0.157",
         "pkg:cargo/sha2@0.10.9",
         "pkg:cargo/tar@0.4.45",
         "pkg:cargo/ureq@3.3.0"
@@ -630,12 +630,12 @@
       ]
     },
     {
-      "ref": "pkg:cargo/serde_json@1.0.150",
+      "ref": "pkg:cargo/serde_json@1.0.157",
       "name": "serde_json",
-      "version": "1.0.150",
+      "version": "1.0.157",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "license": "MIT OR Apache-2.0",
-      "checksum": "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9",
+      "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
       "dependencies": [
         "pkg:cargo/itoa@1.0.18",
         "pkg:cargo/memchr@2.8.3",
