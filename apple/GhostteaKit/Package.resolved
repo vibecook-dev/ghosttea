@@ -1,13 +1,13 @@
 {
-  "originHash" : "27d1e2f7acd6046d3e511434d3c5f49db9d9569c9d47511abad0de80bbbaf30d",
+  "originHash" : "99318c680e0c4e54d23d2542cfdaab2c9ba0d97a21666c5b1e6fa4252f4cc9a1",
   "pins" : [
     {
       "identity" : "truffle",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/vibecook-dev/truffle.git",
       "state" : {
-        "revision" : "6d485b753da160c9eef10245be37eadb85e2f7af",
-        "version" : "0.7.29"
+        "revision" : "eb7f4bd4a096e37881eaa0993bade44e4b876d63",
+        "version" : "0.8.0"
       }
     }
   ],

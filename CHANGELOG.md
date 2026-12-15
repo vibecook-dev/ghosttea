@@ -3,6 +3,16 @@
 All notable changes to Ghosttea are documented here. The Rust and npm packages
 share one version.
 
+## 0.16.4 - 2026-12-15
+
+### Changed
+
+- Swift and Rust now use Truffle 0.8.0. Applications that depend directly on
+  Truffle should update it alongside Ghosttea. The Apple package includes
+  the TailscaleKit build made with Go 1.27.5.
+- Updated the desktop build tools and Rust dependencies to address audit
+  findings. The terminal protocol remains unchanged.
+
 ## 0.16.3 - 2026-11-23
 
 ### Fixed

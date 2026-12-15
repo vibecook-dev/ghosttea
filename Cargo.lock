@@ -581,7 +581,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -603,7 +603,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-apple-ffi"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "ghosttea-ffi",
  "ghosttea-font-fixture-ffi",
@@ -611,7 +611,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-config"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "libc",
  "serde",
@@ -622,7 +622,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-core"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "anyhow",
  "ghosttea-text",
@@ -634,7 +634,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-ffi"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "ghosttea-config",
  "ghosttea-core",
@@ -644,7 +644,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-font-fixture-ffi"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "ghosttea-text",
  "serde_json",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-text"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "anyhow",
  "fontdb",
@@ -667,7 +667,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-truffle"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -688,14 +688,14 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-vt"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "ghosttea-vt-sys",
 ]
 
 [[package]]
 name = "ghosttea-vt-crt-witness"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "cc",
  "ghosttea-vt",
@@ -703,7 +703,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttea-vt-sys"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "cc",
  "serde",
@@ -715,7 +715,7 @@ dependencies = [
 
 [[package]]
 name = "ghosttead"
-version = "0.16.3"
+version = "0.16.4"
 dependencies = [
  "anyhow",
  "dotenvy",
@@ -1067,9 +1067,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "plain"
@@ -1552,9 +1552,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.150"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -1966,9 +1966,9 @@ dependencies = [
 
 [[package]]
 name = "truffle-core"
-version = "0.7.23"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7d223e2093723478435e551e5e737fa7fe8485fc459a5bd795acbdd8f1825a9"
+checksum = "ee00ec8493d7ca1ae5b55b5a2bf20cf13b5f825cf32e6d4a78fbe27c361951e5"
 dependencies = [
  "base64",
  "blake3",

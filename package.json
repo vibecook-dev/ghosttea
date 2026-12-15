@@ -1,7 +1,7 @@
 {
   "name": "ghosttea",
   "private": true,
-  "version": "0.16.3",
+  "version": "0.16.4",
   "description": "Ghostty-powered native terminal runtime for Electron applications.",
   "license": "MIT",
   "author": "James Yong",
@@ -173,6 +173,8 @@
     "typescript-eslint": "^8.64.0"
   },
   "overrides": {
-    "brace-expansion": "^5.0.8"
+    "brace-expansion": "^5.0.8",
+    "tar": "^8.0.2",
+    "node-gyp": "^13.2.0"
   }
 }

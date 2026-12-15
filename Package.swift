@@ -44,8 +44,8 @@
 import PackageDescription
 
 let appleNativeURL =
-    "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-dcd5e346b238/GhostteaAppleNative.xcframework.zip"
-let appleNativeChecksum = "8ab96e1372a81e315f641816b0d1ef0d7c7bda9c132e7119055f8d970f70c3fc"
+    "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-de33d1f89634/GhostteaAppleNative.xcframework.zip"
+let appleNativeChecksum = "16004e5c14c90c961afa3371a728184a10e909e397dd5cd55acfe37e587f973f"
 
 // Truffle is consumed from its published repository, pinned to an exact version
 // rather than a bare revision.
@@ -65,20 +65,15 @@ let appleNativeChecksum = "8ab96e1372a81e315f641816b0d1ef0d7c7bda9c132e7119055f8
 //
 // `exact:` rather than `from:` keeps the lockstep discipline the revision pin
 // had: one Truffle for every Swift consumer, moved deliberately. Truffle's
-// remote carries a plain `v0.7.29` tag on the same commit its release-please
-// `truffle-v0.7.29` tag names, so this resolves that exact build through a
-// stable requirement.
-//
-// Corrected 2026-11-21: this said "exactly one Truffle across both planes".
-// The cargo plane has pinned its own `truffle-core` since this plane took
-// 0.7.26, and it is `=0.7.23` today (the root Cargo.toml).
+// remote tags v0.8.0 and truffle-v0.8.0 at the same commit. The root
+// Cargo.toml pins truffle-core to the same release.
 //
 // Keep this equal to `package.version` in
 // `apple/GhostteaKit/Compatibility/truffle-swift.lock.json`, whose
 // `package.revision` records the commit that version resolves to; the App Store
 // readiness check compares the resolved pin against both and fails closed.
 let truffleRepository = "https://github.com/vibecook-dev/truffle.git"
-let truffleVersion: Version = "0.7.29"
+let truffleVersion: Version = "0.8.0"
 
 let sources = "apple/GhostteaKit/Sources"
 let tests = "apple/GhostteaKit/Tests"

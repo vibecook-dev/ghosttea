@@ -16,7 +16,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.16.3"
+version = "0.16.4"
 edition = "2024"
 rust-version = "1.88"
 authors = ["James Yong"]
@@ -37,7 +37,7 @@ subtle = "2"
 tempfile = "3.20"
 tokio = { version = "1.45", features = ["full"] }
 uuid = { version = "1.16", features = ["v4"] }
-truffle-core = "=0.7.23"
+truffle-core = "=0.8.0"
 
 [patch.crates-io]
 # Keep a newly introduced workspace crate packageable before its first

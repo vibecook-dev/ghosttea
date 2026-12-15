@@ -92,12 +92,15 @@ daemon, and loads the addon — the registry serves objects the gate never
 executed, and this keeps "published" and "verified" the same claim.
 
 Development and published Rust builds pin the registry release of
-`truffle-core` 0.7.23. Every crate sharing an application-owned Truffle node
+`truffle-core` 0.8.0. Every crate sharing an application-owned Truffle node
 must resolve the same version and source so its `Node` type is identical.
 
 ## Release gate
 
-Run from a clean checkout of the release commit:
+Use the Node 24 line from CI (24.15.0 or newer) for release work. The native
+build tools use node-gyp 13 with tar 8 for header extraction.
+
+Run from a clean checkout of the release commit.
 
 ```sh
 npm ci --ignore-scripts
