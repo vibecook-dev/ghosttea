@@ -8,9 +8,9 @@
     "timestamp": "2026-07-18T00:00:00Z",
     "component": {
       "type": "application",
-      "bom-ref": "pkg:npm/ghosttea@0.16.3",
+      "bom-ref": "pkg:npm/ghosttea@0.16.4",
       "name": "Ghosttea iOS",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -18,7 +18,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/ghosttea@0.16.3",
+      "purl": "pkg:npm/ghosttea@0.16.4",
       "properties": [
         {
           "name": "ghosttea:scope",
@@ -129,7 +129,7 @@
       },
       {
         "name": "ghosttea:cargo-lock:sha256",
-        "value": "942cbaea409383410a403e7193947b421e879028c3595757aa46d253e736a3b8"
+        "value": "5dd1f1d24b4a3395d0ece850dbc19135614c03d2fcc51a5224e954aac22d7001"
       },
       {
         "name": "ghosttea:rust-target",
@@ -160,9 +160,9 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-apple-ffi@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-apple-ffi@0.16.4",
       "name": "ghosttea-apple-ffi",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -170,7 +170,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-apple-ffi@0.16.3"
+      "purl": "pkg:cargo/ghosttea-apple-ffi@0.16.4"
     },
     {
       "type": "library",
@@ -1206,9 +1206,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-config@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-config@0.16.4",
       "name": "ghosttea-config",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1216,7 +1216,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-config@0.16.3",
+      "purl": "pkg:cargo/ghosttea-config@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1230,9 +1230,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-core@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-core@0.16.4",
       "name": "ghosttea-core",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1240,7 +1240,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-core@0.16.3",
+      "purl": "pkg:cargo/ghosttea-core@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1254,9 +1254,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-ffi@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-ffi@0.16.4",
       "name": "ghosttea-ffi",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1264,7 +1264,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-ffi@0.16.3",
+      "purl": "pkg:cargo/ghosttea-ffi@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1278,9 +1278,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.4",
       "name": "ghosttea-font-fixture-ffi",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1288,7 +1288,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.3",
+      "purl": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1302,9 +1302,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-text@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-text@0.16.4",
       "name": "ghosttea-text",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1312,7 +1312,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-text@0.16.3",
+      "purl": "pkg:cargo/ghosttea-text@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1326,9 +1326,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-vt-sys@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-vt-sys@0.16.4",
       "name": "ghosttea-vt-sys",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1336,7 +1336,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-vt-sys@0.16.3",
+      "purl": "pkg:cargo/ghosttea-vt-sys@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -1350,9 +1350,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/ghosttea-vt@0.16.3",
+      "bom-ref": "pkg:cargo/ghosttea-vt@0.16.4",
       "name": "ghosttea-vt",
-      "version": "0.16.3",
+      "version": "0.16.4",
       "licenses": [
         {
           "license": {
@@ -1360,7 +1360,7 @@
           }
         }
       ],
-      "purl": "pkg:cargo/ghosttea-vt@0.16.3",
+      "purl": "pkg:cargo/ghosttea-vt@0.16.4",
       "properties": [
         {
           "name": "ghosttea:cargo-source",
@@ -3331,9 +3331,9 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:npm/ghosttea@0.16.3",
+      "ref": "pkg:npm/ghosttea@0.16.4",
       "dependsOn": [
-        "pkg:cargo/ghosttea-apple-ffi@0.16.3",
+        "pkg:cargo/ghosttea-apple-ffi@0.16.4",
         "pkg:github/openssl/openssl@8cf17aaeb4599f8af87fefd810b5b5fee90fe69e",
         "pkg:github/libssh2/libssh2@a312b43325e3383c865a87bb1d26cb52e3292641",
         "pkg:github/vibecook-dev/truffle@eb7f4bd4a096e37881eaa0993bade44e4b876d63",
@@ -3350,10 +3350,10 @@
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-apple-ffi@0.16.3",
+      "ref": "pkg:cargo/ghosttea-apple-ffi@0.16.4",
       "dependsOn": [
-        "pkg:cargo/ghosttea-ffi@0.16.3",
-        "pkg:cargo/ghosttea-font-fixture-ffi@0.16.3",
+        "pkg:cargo/ghosttea-ffi@0.16.4",
+        "pkg:cargo/ghosttea-font-fixture-ffi@0.16.4",
         "pkg:github/ghostty-org/ghostty@0fa3d577a5614150ff8e2c152de5fb9d5c6d2dec"
       ]
     },
@@ -3532,7 +3532,7 @@
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-config@0.16.3",
+      "ref": "pkg:cargo/ghosttea-config@0.16.4",
       "dependsOn": [
         "pkg:cargo/libc@0.2.186",
         "pkg:cargo/serde@1.0.228",
@@ -3542,33 +3542,33 @@
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-core@0.16.3",
+      "ref": "pkg:cargo/ghosttea-core@0.16.4",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0.103",
-        "pkg:cargo/ghosttea-text@0.16.3",
-        "pkg:cargo/ghosttea-vt@0.16.3",
+        "pkg:cargo/ghosttea-text@0.16.4",
+        "pkg:cargo/ghosttea-vt@0.16.4",
         "pkg:cargo/serde@1.0.228",
         "pkg:cargo/smallvec@1.15.2"
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-ffi@0.16.3",
+      "ref": "pkg:cargo/ghosttea-ffi@0.16.4",
       "dependsOn": [
-        "pkg:cargo/ghosttea-config@0.16.3",
-        "pkg:cargo/ghosttea-core@0.16.3",
-        "pkg:cargo/ghosttea-text@0.16.3",
+        "pkg:cargo/ghosttea-config@0.16.4",
+        "pkg:cargo/ghosttea-core@0.16.4",
+        "pkg:cargo/ghosttea-text@0.16.4",
         "pkg:cargo/serde_json@1.0.157"
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.3",
+      "ref": "pkg:cargo/ghosttea-font-fixture-ffi@0.16.4",
       "dependsOn": [
-        "pkg:cargo/ghosttea-text@0.16.3",
+        "pkg:cargo/ghosttea-text@0.16.4",
         "pkg:cargo/serde_json@1.0.157"
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-text@0.16.3",
+      "ref": "pkg:cargo/ghosttea-text@0.16.4",
       "dependsOn": [
         "pkg:cargo/anyhow@1.0.103",
         "pkg:cargo/fontdb@0.24.0",
@@ -3582,7 +3582,7 @@
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-vt-sys@0.16.3",
+      "ref": "pkg:cargo/ghosttea-vt-sys@0.16.4",
       "dependsOn": [
         "pkg:cargo/cc@1.2.67",
         "pkg:cargo/serde@1.0.228",
@@ -3593,9 +3593,9 @@
       ]
     },
     {
-      "ref": "pkg:cargo/ghosttea-vt@0.16.3",
+      "ref": "pkg:cargo/ghosttea-vt@0.16.4",
       "dependsOn": [
-        "pkg:cargo/ghosttea-vt-sys@0.16.3"
+        "pkg:cargo/ghosttea-vt-sys@0.16.4"
       ]
     },
     {
