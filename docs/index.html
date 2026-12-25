@@ -257,7 +257,7 @@ npm run dev</code></pre></div>
         </header>
         <dl class="facts">
           <dt>macOS and Windows</dt>
-          <dd>Release-gated in CI. Prebuilt binaries cover Apple silicon and x64 Windows only: there is no Intel Mac, arm64 Windows or Linux build yet.</dd>
+          <dd>Release-gated in CI. The Rust crates link a prebuilt terminal library on Apple silicon, x64 Windows, and x64 and arm64 Linux (glibc 2.35 or newer). The prebuilt daemon covers Apple silicon and x64 Windows only. There is no Intel Mac or arm64 Windows build yet.</dd>
           <dt>iOS</dt>
           <dd>Implemented and tested on devices. Release qualification is still open; see the <a href="https://github.com/vibecook-dev/ghosttea/blob/main/apple/GhostteaKit/Compatibility/release-hardening.md">qualification record</a>.</dd>
           <dt>SSH</dt>

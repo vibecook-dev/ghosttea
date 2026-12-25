@@ -61,7 +61,7 @@ jobs:
       - run: cargo audit
 
   # A tag on a commit that reached main has already passed the desktop gate:
-  # desktop-release-gates.yml runs on every push to main, on macOS and Windows,
+  # desktop-release-gates.yml runs on every push to main, on macOS, Windows and Linux,
   # against that exact tree. This waits for that run instead of repeating it,
   # so the jobs that build what ships start at once.
   #
@@ -351,6 +351,41 @@ jobs:
           fi
           npm run ci:desktop
 
+  # Nothing built on Linux is published: the crates carry the platform, and
+  # their Ghostty VT bundle is promoted by ghostty-vt-artifact.yml. The gate
+  # still has to hold there for the crates to claim it.
+  desktop-gate-linux:
+    needs:
+      - resolve
+      - main-gates
+    if: >-
+      startsWith(needs.resolve.outputs.release_tag, 'v') &&
+      needs.main-gates.outputs.passed != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RELEASE_TAG: ${{ needs.resolve.outputs.release_tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.release_tag }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Require the package version to match the tag
+        run: test "v$(node -p "require('./package.json').version")" = "$RELEASE_TAG"
+
+      - run: npm ci --ignore-scripts
+      - run: npm run bootstrap:ghostty-vt
+      - run: npm run ci:desktop
+
   publish:
     needs:
       - resolve
@@ -360,8 +395,9 @@ jobs:
       - validate-windows
       - desktop-gate
       - desktop-gate-windows
-    # The desktop gate passed either on main for this commit or in the two jobs
-    # above. `!cancelled()` lets this job run when those two were skipped
+      - desktop-gate-linux
+    # The desktop gate passed either on main for this commit or in the three jobs
+    # above. `!cancelled()` lets this job run when those three were skipped
     # because main had passed, so every other result is checked here: a failed
     # job, or a gate skipped for any other reason, stops the release.
     if: >-
@@ -372,7 +408,8 @@ jobs:
       needs.validate.result == 'success' &&
       needs.validate-windows.result == 'success' &&
       (needs.main-gates.outputs.passed == 'true' ||
-      (needs.desktop-gate.result == 'success' && needs.desktop-gate-windows.result == 'success'))
+      (needs.desktop-gate.result == 'success' && needs.desktop-gate-windows.result == 'success' &&
+      needs.desktop-gate-linux.result == 'success'))
     # npm provenance requires a GitHub-hosted runner.
     runs-on: macos-15
     # Most of this job is waiting for the registries to serve what it uploaded:

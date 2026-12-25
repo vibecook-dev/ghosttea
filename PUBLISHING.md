@@ -76,7 +76,8 @@ published manifests — the only place they mean anything — and the
 `prepublishOnly` guard fails any publish where they are missing. The
 post-release smoke proves the gates behave: the right package installs on
 macOS and Windows, and a Linux install skips both and fails closed in the
-resolver.
+resolver. Linux is supported through the Rust crates alone, whose terminal
+library `ghosttea-vt-sys` downloads by checksum.
 
 To stage by hand (for a first manual publish, or a local dry-run), download
 the artifacts from the tag's validate run and stage them the same way:
@@ -128,7 +129,7 @@ In CI, `publish-release.yml` does not repeat the desktop gate for a tag whose
 commit already passed it on main: its `main-gates` job waits for the push run
 of `desktop-release-gates.yml` for that exact commit, and the validate jobs
 build the binaries meanwhile. Anything else runs the gate in the release
-workflow itself, on macOS and Windows: a tag on an older line's branch, a run
+workflow itself, on macOS, Windows and Linux: a tag on an older line's branch, a run
 that failed or was cancelled, or no answer in time. The audits, the Apple
 artifact checks and the tagged SwiftPM consumer always run at tag time.
 
@@ -206,9 +207,9 @@ checksum-locked VT patch set, Zig distribution and targets, target CPUs,
 builder image, and archive normalizer. Push a new `ghostty-vt-*` tag only when
 one of these pinned native inputs changes.
 
-Both desktop/server archives are deliberately classified as non-reproducible.
+Every desktop/server archive is deliberately classified as non-reproducible.
 Before tagging, dispatch `ghostty-vt-artifact.yml` on the release branch and
-lock both results together with their shared `candidateRunId`. The tag workflow
+lock all results together with their shared `candidateRunId`. The tag workflow
 downloads those immutable candidates by run ID, verifies each bundle and
 embedded source identity, and promotes the exact reviewed bytes. The macOS
 recipe still pins a single-job Zig schedule, dependency seed, `baseline` CPU,

@@ -121,6 +121,37 @@ jobs:
 
       - run: npm run ci:desktop
 
+  # Linux runs the same release gate as macOS and Windows. It links the
+  # published Ghostty VT artifact, as macOS does; the bootstrap is for the fonts
+  # ci:desktop syncs from the Ghostty checkout.
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GHOSTTEA_SOAK_SESSIONS: ${{ github.event_name == 'schedule' && '1024' || '256' }}
+      GHOSTTEA_SOAK_ROUNDS: ${{ github.event_name == 'schedule' && '4' || '1' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      # The same dependency cache as verify.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+          cache-bin: false
+
+      - run: npm ci --ignore-scripts
+      - run: npm run bootstrap:ghostty-vt
+      - run: npm run ci:desktop
+
   minimum-rust:
     runs-on: macos-15
     timeout-minutes: 20
