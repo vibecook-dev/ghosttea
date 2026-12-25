@@ -44,8 +44,8 @@
 import PackageDescription
 
 let appleNativeURL =
-    "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-de33d1f89634/GhostteaAppleNative.xcframework.zip"
-let appleNativeChecksum = "16004e5c14c90c961afa3371a728184a10e909e397dd5cd55acfe37e587f973f"
+    "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-182f71b58abe/GhostteaAppleNative.xcframework.zip"
+let appleNativeChecksum = "51e4c6cddc784d88c6df69d64a166519bd06c03c548855c4a70d32f8718a474d"
 
 // Truffle is consumed from its published repository, pinned to an exact version
 // rather than a bare revision.

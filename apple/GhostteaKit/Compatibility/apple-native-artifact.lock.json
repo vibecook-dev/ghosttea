@@ -3,22 +3,22 @@
   "binaryTarget": "GhostteaAppleNative",
   "bundleName": "GhostteaAppleNative.xcframework",
   "repository": "https://github.com/vibecook-dev/ghosttea",
-  "tag": "ghosttea-apple-native-de33d1f89634",
+  "tag": "ghosttea-apple-native-182f71b58abe",
   "filename": "GhostteaAppleNative.xcframework.zip",
-  "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-de33d1f89634/GhostteaAppleNative.xcframework.zip",
-  "checksum": "16004e5c14c90c961afa3371a728184a10e909e397dd5cd55acfe37e587f973f",
-  "size": 50945625,
-  "contentDigest": "de33d1f89634aa3b911234754447b3b153793c6813b072e8a7e25b1077965980",
-  "sourceDigest": "222958e6eaad3a69c66b789a01629083bbd4c70c2d5c3a7abc61cafa2a005375",
+  "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghosttea-apple-native-182f71b58abe/GhostteaAppleNative.xcframework.zip",
+  "checksum": "51e4c6cddc784d88c6df69d64a166519bd06c03c548855c4a70d32f8718a474d",
+  "size": 50947185,
+  "contentDigest": "182f71b58abeca8edc146051df2e067b7b8477cf05b34cc73e83ea185ddb6907",
+  "sourceDigest": "0f4d9c1060120d312feb42de213b43b7799b2f1a3d29976fc5ec46f9da259004",
   "entries": 149,
   "notes": {
-    "checksum": "The SHA-256 of the archive file, which is exactly what `swift package compute-checksum` reports and what SwiftPM enforces before unpacking a URL binary target. Verified equal on 2026-12-15.",
+    "checksum": "The SHA-256 of the archive file, which is exactly what `swift package compute-checksum` reports and what SwiftPM enforces before unpacking a URL binary target. Verified equal on 2026-12-25.",
     "contentDigest": "A digest of paths, modes, and file bytes, independent of how the tree is archived. The archive's own checksum also depends on zlib, so this is the value a rebuild can honestly re-derive on another machine.",
     "tag": "Content-addressed rather than keyed to a ghosttea release. `.binaryTarget(url:checksum:)` needs a checksum already valid at the commit SwiftPM resolves, but release assets are built after their release commit — so a per-release artifact could never carry a valid checksum at its own tag.",
     "sourceDigest": "A digest of the sources the artifact was built from: the crates compiled into it, the pins fixing its vendored inputs, and the scripts that compile and compose them. The digests above answer which bytes are published; only this answers whether those bytes contain the source being shipped, because a digest taken from a stale build agrees with a lock written from that same stale build. A mismatch means republish, not merely a field update — the Apple build is not byte-reproducible, measured rather than assumed: recomposing identical sources on one machine and toolchain moved the archive by two bytes. `scripts/ghosttea-apple-native-artifact.mjs` owns the input list and explains what it deliberately omits.",
-    "verification": "There is no hand-set `published` flag. `check:apple-native-artifact --release` fetches this URL, checks the archive's size and SHA-256 against the fields above, unpacks it, and re-derives the content digest and every slice digest from the bytes that are actually served. It replaced a boolean a human set, which stayed true across a release that changed the artifact's contents. Last confirmed 2026-12-15, together with the complete local-artifact SwiftPM suite and an external consumer linking every public product; the promotion job then re-downloaded and independently verified the served release bytes. These bytes are never replaced in place: every consumer's SwiftPM checksum is pinned to them, so a changed artifact takes a new content digest and a new tag.",
-    "supersedes": "ghosttea-apple-native-dcd5e346b238, the 0.16.3 artifact. The native source digest moved from 9f547e23abe7 to 222958e6eaad through native/ghosttea/crates/ghosttea-vt, native/ghosttea/crates/ghosttea-core, Cargo.lock, Cargo.toml, and native/ghosttea/Cargo.toml, so the release sources require a new immutable publication rather than a field-only update.",
-    "provenance": "Built, qualified, attested, and published by ghosttea-apple-native-artifact.yml run https://github.com/vibecook-dev/ghosttea/actions/runs/49507055912 from clean source commit 714636f74bcab6b15626a612d32cc557e690f8b4 (release/0.16.4), promoted through the release environment, and pinned by the same run. Attestation: https://github.com/vibecook-dev/ghosttea/attestations/81527068 (subject sha256:16004e5c14c90c961afa3371a728184a10e909e397dd5cd55acfe37e587f973f)."
+    "verification": "There is no hand-set `published` flag. `check:apple-native-artifact --release` fetches this URL, checks the archive's size and SHA-256 against the fields above, unpacks it, and re-derives the content digest and every slice digest from the bytes that are actually served. It replaced a boolean a human set, which stayed true across a release that changed the artifact's contents. Last confirmed 2026-12-25, together with the complete local-artifact SwiftPM suite and an external consumer linking every public product; the promotion job then re-downloaded and independently verified the served release bytes. These bytes are never replaced in place: every consumer's SwiftPM checksum is pinned to them, so a changed artifact takes a new content digest and a new tag.",
+    "supersedes": "ghosttea-apple-native-de33d1f89634, the 0.16.4 artifact. The native source digest moved from 222958e6eaad to 0f4d9c106012 through native/ghosttea/crates/ghosttea-vt-sys, native/ghosttea/crates/ghosttea-vt, native/ghosttea/crates/ghosttea-core, native/ghosttea/crates/ghosttea-config, native/ghosttea/crates/ghosttea-text, native/ghostty.lock.json, native/ghosttea/crates/ghosttea-vt-sys/artifacts.json, Cargo.lock, Cargo.toml, native/ghosttea/Cargo.toml, and scripts/ghostty-vt-target.mjs, so the release sources require a new immutable publication rather than a field-only update.",
+    "provenance": "Built, qualified, attested, and published by ghosttea-apple-native-artifact.yml run https://github.com/vibecook-dev/ghosttea/actions/runs/51743256705 from clean source commit a6112cfa7c292fc083e93369a95706b7537a4a13 (release/0.17.0), promoted through the release environment, and pinned by the same run. Attestation: https://github.com/vibecook-dev/ghosttea/attestations/86661960 (subject sha256:51e4c6cddc784d88c6df69d64a166519bd06c03c548855c4a70d32f8718a474d)."
   },
   "producedBy": {
     "composer": "scripts/build-ghosttea-apple-native.mjs",
@@ -26,8 +26,8 @@
     "sourceLocks": ["native/ghostty.lock.json", "native/ssh.lock.json", "native/fonts.lock.json"]
   },
   "slices": {
-    "ios-arm64-simulator/libghosttea-apple-native.a": "e79fff6f765a973b286d92f6fd833eee567771c48a4ac08756b218e77ff72cc9",
-    "ios-arm64/libghosttea-apple-native.a": "009435cf4b8a919dcb52be8d3f7e150a62d7826b41e5aea84e1f015477a4f094",
-    "macos-arm64/libghosttea-apple-native.a": "e191f8f52bd455aa5301b4ce3ba76043944ee7f529916d83096b132a85d21ee4"
+    "ios-arm64-simulator/libghosttea-apple-native.a": "5c9712f398d8e0d135704f20c3c67f4ccb9f6db5cf74d2053077b0d1dab7c9b4",
+    "ios-arm64/libghosttea-apple-native.a": "d8f4ccdc0a1f3eec5db763611ad8d32aa2afdf16b7ec37f090a133e00ff80df1",
+    "macos-arm64/libghosttea-apple-native.a": "9d4228d6522c884bc9b4a18e8166734c1ce787d9548a4df1a8aca9c3ffbe2c9f"
   }
 }
