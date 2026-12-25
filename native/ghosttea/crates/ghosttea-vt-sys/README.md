@@ -29,6 +29,8 @@ build recipe. The commit alone is not a complete artifact identity.
 | `aarch64-apple-darwin`              | Zig in the pinned Linux builder image                    | `lib/libghostty-vt.a`       | no           |
 | `x86_64-pc-windows-msvc`            | Zig on a Windows host, for the dynamic C runtime (`/MD`) | `lib/ghostty-vt-static.lib` | no           |
 | `x86_64-pc-windows-msvc-crt-static` | Zig on a Windows host, for the static C runtime (`/MT`)  | `lib/ghostty-vt-static.lib` | no           |
+| `x86_64-unknown-linux-gnu`          | Zig in the pinned Linux builder image                    | `lib/libghostty-vt.a`       | no           |
+| `aarch64-unknown-linux-gnu`         | Zig in the pinned Linux builder image                    | `lib/libghostty-vt.a`       | no           |
 
 Ghostty installs the Windows static archive under a distinct name because
 `lib/ghostty-vt.lib`, the DLL import library, sits beside it.
@@ -43,6 +45,12 @@ crate links the `x86_64-pc-windows-msvc` build by default and the
 Packaging reads each library's linker directives and refuses objects stamped
 for the other runtime.
 
+The Linux libraries are compiled against glibc 2.35, the version of Ubuntu
+22.04, and need nothing else from the system. Zig carries the C library's
+headers, so one container builds both architectures. Their debug info is left
+out by Zig, since no tool strips the archive afterwards. There is no musl
+build.
+
 Windows cannot use the container cross-build: Microsoft's CRT headers and
 import libraries are not redistributable, so Zig must find an installed MSVC
 and Windows SDK and therefore builds on a matching host. The container build
@@ -51,7 +59,8 @@ paths. Its Mach-O archive is then stripped by the exact Xcode build recorded in
 `native/ghostty.lock.json`, and archive metadata is canonicalized. All three
 classes of constraint reduce variance: scheduling and CPU drift can change code
 generation across ARM hosts, while an unpinned Apple `strip` changes
-otherwise-identical objects across macOS runner generations. Even with every
+otherwise-identical objects across macOS runner generations. A Linux archive
+gets neither step and is exactly what the container wrote. Even with every
 pin applied, Zig 0.15.2 emitted a different instruction sequence in the root
 object across the local and CI ARM hosts, so the archive is not classified as
 reproducible. A native Windows build likewise embeds host-toolchain state that
@@ -66,9 +75,9 @@ bundle is trusted:
   already comes from the pinned Ghostty commit, so its checksum is a
   reproducibility check rather than a trust boundary.
 
-One CI workflow-dispatch run produces both authoritative candidates. Their
+One CI workflow-dispatch run produces every authoritative candidate. Their
 results and shared `candidateRunId` are reviewed and locked in `artifacts.json`.
-The tag run downloads both immutable workflow artifacts by run ID, verifies
+The tag run downloads those immutable workflow artifacts by run ID, verifies
 their bundle checksums, result metadata, embedded source identities, and SBOMs,
 and promotes the same bytes. It must never rebuild an archive for an existing
 locked checksum.

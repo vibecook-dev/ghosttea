@@ -12,6 +12,7 @@ import {
   installPrefix,
   libraryPath,
   lock,
+  needsAppleNormalizer,
   resolveTarget,
   root,
   targetConfig,
@@ -165,13 +166,16 @@ const artifact = {
           zigVersion: lock.zig.version,
           zigTarget: config.zigTarget,
           zigCpu: config.zigCpu,
-          postprocessor: {
-            tool: "xcrun strip",
-            xcodeVersion: lock.builder.normalizer.xcodeVersion,
-            xcodeBuild: lock.builder.normalizer.xcodeBuild,
-            flags: lock.builder.normalizer.stripFlags,
-            canonicalArchiveMetadata: true,
-          },
+          zigStrip: config.zigStrip === true,
+          postprocessor: needsAppleNormalizer(target)
+            ? {
+                tool: "xcrun strip",
+                xcodeVersion: lock.builder.normalizer.xcodeVersion,
+                xcodeBuild: lock.builder.normalizer.xcodeBuild,
+                flags: lock.builder.normalizer.stripFlags,
+                canonicalArchiveMetadata: true,
+              }
+            : null,
         }
       : {
           mode: "native",

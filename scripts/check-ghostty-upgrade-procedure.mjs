@@ -130,6 +130,12 @@ for (const [target, config] of Object.entries(targets)) {
   );
   requireEqual(artifact?.libraryPath, config.libraryPath, `${target} native artifact library path`);
   requireEqual(config.zigCpu, "baseline", `${target} portable Zig CPU target`);
+  // Zig's default glibc moves with its release, so a Linux target states the
+  // oldest one its consumers may run: 2.35, which is Ubuntu 22.04.
+  if (config.hostPlatform === "linux") {
+    requireEqual(/-linux-gnu\.(.+)$/.exec(config.zigTarget)?.[1], "2.35", `${target} glibc floor`);
+    requireEqual(config.zigStrip, true, `${target} archive without debug info`);
+  }
   if (typeof config.reproducible !== "boolean") {
     throw new Error(`${target} must declare a boolean reproducibility classification.`);
   }
@@ -241,7 +247,8 @@ for (const text of [
   "scripts/verify-ghostty-vt-candidate.mjs",
   "run-id: ${{ steps.windows_candidate.outputs.run_id }}",
   "run-id: ${{ steps.macos_candidate.outputs.run_id }}",
-  "needs: [package, windows]",
+  "run-id: ${{ steps.linux_candidate.outputs.run_id }}",
+  "needs: [package, windows, linux]",
   "runs-on: macos-26",
   "GHOSTTEA_NORMALIZER_DEVELOPER_DIR",
 ]) {
@@ -295,6 +302,7 @@ for (const text of [
   "ZIG_GLOBAL_CACHE_DIR",
   "lock.builder.zigPackageDirectory",
   "-Dmsvc-runtime=${config.msvcRuntime}",
+  "-Dstrip=true",
 ]) {
   if (!desktopBuild.includes(text)) {
     throw new Error(`scripts/build-ghostty-vt.mjs does not pin ${JSON.stringify(text)}.`);

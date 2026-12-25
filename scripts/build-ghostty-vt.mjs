@@ -62,8 +62,18 @@ function zigArguments(resolve) {
     `-Doptimize=${lock.builder.zigOptimize}`,
     `-Dtarget=${config.zigTarget}`,
     `-Dcpu=${config.zigCpu}`,
+    ...stripArguments(),
     ...msvcRuntimeArguments(),
   ];
+}
+
+/**
+ * Leave the debug info out of a target nothing strips afterwards. Upstream
+ * keeps it in libghostty-vt unless asked, and it is three quarters of a Linux
+ * archive. The macOS archive keeps it until the pinned Xcode strips it.
+ */
+function stripArguments() {
+  return config.zigStrip ? ["-Dstrip=true"] : [];
 }
 
 /**
