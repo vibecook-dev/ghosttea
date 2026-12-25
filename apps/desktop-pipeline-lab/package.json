@@ -1,6 +1,6 @@
 {
   "name": "ghosttea-desktop-pipeline-lab",
-  "version": "0.16.4",
+  "version": "0.17.0",
   "description": "Electron compositor lab: race terminal scene/view architectures.",
   "author": "James Yong",
   "license": "MIT",
@@ -31,7 +31,7 @@
     "electron": "43.8.1",
     "electron-vite": "5.0.0",
     "typescript": "7.0.2",
-    "vite": "7.3.7",
+    "vite": "7.3.8",
     "vitest": "4.1.10"
   }
 }

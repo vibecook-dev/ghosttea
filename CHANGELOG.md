@@ -3,6 +3,25 @@
 All notable changes to Ghosttea are documented here. The Rust and npm packages
 share one version.
 
+## 0.17.0 - 2026-12-25
+
+### Added
+
+- Linux. The Rust crates now link a prebuilt, checksum-locked terminal library
+  on x64 and arm64 Linux with glibc 2.35 or newer (Ubuntu 22.04), as they do on
+  Apple silicon and x64 Windows, so a Linux host builds Ghosttea without
+  setting `GHOSTTY_VT_PREFIX`. There is no prebuilt `ghosttead` for Linux on npm.
+- Every change now passes the same release gate on Linux as on macOS and
+  Windows, and the library of each Linux target is linked and tested on a
+  machine of that target before it is published.
+
+### Changed
+
+- The terminal libraries for macOS and Windows are rebuilt from the same
+  Ghostty source, because the locked recipe now names the Linux targets too.
+  The terminal protocol remains unchanged.
+- Updated the desktop build tools to address audit findings.
+
 ## 0.16.4 - 2026-12-15
 
 ### Changed

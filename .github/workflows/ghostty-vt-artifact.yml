@@ -302,9 +302,165 @@ jobs:
           path: artifacts/ghostty-vt/
           if-no-files-found: error
 
+  # Linux leaves the pinned container finished: Zig brings the C library's
+  # headers at a stated glibc floor, and no tool runs after it. Both targets
+  # compile on the container's own architecture. Each is then linked and tested
+  # on a machine of its own, because a cross-built archive proves nothing until
+  # something links it there.
+  linux-build:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu]
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Use the locked Linux candidate on tags
+        if: github.ref_type == 'tag'
+        run: echo "The linux job promotes the reviewed workflow artifact."
+
+      - if: github.ref_type != 'tag'
+        uses: actions/checkout@v7
+
+      - if: github.ref_type != 'tag'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - if: github.ref_type != 'tag'
+        run: npm ci --ignore-scripts
+      - if: github.ref_type != 'tag'
+        run: npm run bootstrap:ghostty-vt -- --target="$TARGET"
+      - if: github.ref_type != 'tag'
+        run: npm run build:ghostty-vt -- --target="$TARGET"
+
+      - name: Upload the finished build
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ghostty-vt-built-${{ matrix.target }}
+          path: native/build/ghostty/${{ matrix.target }}/install/
+          if-no-files-found: error
+          retention-days: 1
+
+  linux:
+    needs: linux-build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Download the finished build
+        if: github.ref_type != 'tag'
+        uses: actions/download-artifact@v8
+        with:
+          name: ghostty-vt-built-${{ matrix.target }}
+          path: native/build/ghostty/${{ matrix.target }}/install/
+
+      # The package records the patch set and the fonts come from the pinned
+      # Ghostty checkout, so the sources are needed here as well.
+      - name: Package Linux candidate
+        if: github.ref_type != 'tag'
+        run: |
+          npm run bootstrap:ghostty-vt -- --target="$TARGET"
+          npm run package:ghostty-vt -- --target="$TARGET" --allow-mismatch
+
+      - if: github.ref_type != 'tag'
+        uses: dtolnay/rust-toolchain@1.99.1
+
+      - name: Test Rust consumers of the Linux archive
+        if: github.ref_type != 'tag'
+        timeout-minutes: 20
+        run: |
+          npm run sync:fonts
+          export GHOSTTY_VT_PREFIX="$PWD/native/build/ghostty/$TARGET/install"
+          export GHOSTTEA_GHOSTTY_VT_OFFLINE=1
+          export GHOSTTEA_FONT_DIR="$PWD/native/build/ghosttea-fonts"
+          cargo test --locked -p ghosttea-vt -p ghosttea-text -p ghosttea-core -p ghosttea-ffi
+          cargo test --locked -p ghosttea-ffi --test parity -- --ignored
+
+      - name: Resolve locked Linux candidate run
+        if: github.ref_type == 'tag'
+        id: linux_candidate
+        run: |
+          run_id="$(node -p "const value = require('./native/ghosttea/crates/ghosttea-vt-sys/artifacts.json').targets[process.env.TARGET].candidateRunId; if (!Number.isSafeInteger(value) || value <= 0) throw new Error('candidateRunId must be a positive integer'); value")"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
+      - name: Download locked Linux candidate
+        if: github.ref_type == 'tag'
+        uses: actions/download-artifact@v8
+        with:
+          name: ghostty-vt-${{ matrix.target }}
+          path: artifacts/ghostty-vt/
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.linux_candidate.outputs.run_id }}
+
+      - name: Verify locked Linux candidate
+        if: github.ref_type == 'tag'
+        run: node scripts/verify-ghostty-vt-candidate.mjs --target="$TARGET" --directory=artifacts/ghostty-vt
+
+      - name: Resolve produced artifact paths
+        id: ghostty_artifact
+        run: |
+          filename="$(node scripts/ghostty-vt-artifact-name.mjs --target="$TARGET")"
+          echo "path=artifacts/ghostty-vt/$filename" >> "$GITHUB_OUTPUT"
+          echo "sbom=artifacts/ghostty-vt/$filename.spdx.json" >> "$GITHUB_OUTPUT"
+
+      - name: Report the manifest entry to lock
+        if: github.ref_type != 'tag'
+        env:
+          CANDIDATE_RUN_ID: ${{ github.run_id }}
+        run: |
+          filename="$(node scripts/ghostty-vt-artifact-name.mjs --target="$TARGET")"
+          {
+            echo '### Linux artifact produced by this run'
+            echo
+            echo "Copy into \`targets[\"$TARGET\"]\` of artifacts.json:"
+            echo '```json'
+            node -e "const fs = require('node:fs'); const value = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); value.candidateRunId = Number(process.env.CANDIDATE_RUN_ID); console.log(JSON.stringify(value, null, 2));" "artifacts/ghostty-vt/$filename.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attest bundle provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.ghostty_artifact.outputs.path }}
+
+      - name: Attest bundle SBOM
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.ghostty_artifact.outputs.path }}
+          sbom-path: ${{ steps.ghostty_artifact.outputs.sbom }}
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ghostty-vt-${{ matrix.target }}
+          path: artifacts/ghostty-vt/
+          if-no-files-found: error
+
   release:
     if: github.ref_type == 'tag'
-    needs: [package, windows]
+    needs: [package, windows, linux]
     runs-on: ubuntu-24.04
     steps:
       - name: Download locked macOS bundle
@@ -325,6 +481,18 @@ jobs:
           name: ghostty-vt-x86_64-pc-windows-msvc-crt-static
           path: release/x86_64-pc-windows-msvc-crt-static/
 
+      - name: Download promoted Linux bundle (x64)
+        uses: actions/download-artifact@v8
+        with:
+          name: ghostty-vt-x86_64-unknown-linux-gnu
+          path: release/x86_64-unknown-linux-gnu/
+
+      - name: Download promoted Linux bundle (arm64)
+        uses: actions/download-artifact@v8
+        with:
+          name: ghostty-vt-aarch64-unknown-linux-gnu
+          path: release/aarch64-unknown-linux-gnu/
+
       # Deliberately no --clobber. Every target bundle is checksum-locked, so a
       # release is immutable and is created only after every platform job passes.
       - name: Create complete release
@@ -333,7 +501,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" release/aarch64-apple-darwin/* release/x86_64-pc-windows-msvc/* \
-            release/x86_64-pc-windows-msvc-crt-static/* \
+            release/x86_64-pc-windows-msvc-crt-static/* release/x86_64-unknown-linux-gnu/* \
+            release/aarch64-unknown-linux-gnu/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
             --generate-notes \

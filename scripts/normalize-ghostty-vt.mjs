@@ -7,6 +7,7 @@ import {
   installPrefix,
   libraryPath,
   lock,
+  needsAppleNormalizer,
   resolveTarget,
   targetConfig,
 } from "./ghostty-vt-target.mjs";
@@ -24,6 +25,9 @@ if (config.build !== "container") {
   // across hosts. A native build embeds the building machine's absolute paths
   // in its archive member table, which no postprocessing step can canonicalize.
   throw new Error(`${target} is built natively and has no normalization step.`);
+}
+if (!needsAppleNormalizer(target)) {
+  throw new Error(`${target} leaves the container finished and has no normalization step.`);
 }
 if (process.platform !== "darwin") {
   throw new Error("Ghostty VT release archives must be normalized on macOS with Apple strip.");

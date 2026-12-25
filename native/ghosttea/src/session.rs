@@ -5199,10 +5199,12 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn observes_real_shell_foreground_jobs_interrupts_pipelines_and_background_jobs() {
-        let shell = if Path::new("/bin/zsh").exists() {
-            "/bin/zsh"
+        // Without the account's startup files: zsh greets an account that has
+        // none with a questionnaire, which would read the lines typed below.
+        let (shell, args) = if Path::new("/bin/zsh").exists() {
+            ("/bin/zsh", vec!["-f".into()])
         } else {
-            "/bin/sh"
+            ("/bin/sh", Vec::new())
         };
         let frames = FrameHub::new(8);
         let (exited_tx, exited_rx) = mpsc::channel();
@@ -5210,7 +5212,7 @@ mod tests {
             SpawnOptions {
                 creation_id: None,
                 executable: shell.into(),
-                args: Vec::new(),
+                args,
                 cwd: None,
                 env: HashMap::new(),
                 environment: Some(SessionEnvironment::Clean {
@@ -5415,7 +5417,19 @@ mod reply_delivery_tests {
             })
         };
         complete_rx.recv_timeout(Duration::from_secs(5)).unwrap();
-        assert!(session.model_operation.try_lock().is_ok());
+        // The session's other threads take the model for moments of their own.
+        // A reply that kept it across the full queue would keep it until the
+        // gate opens below, so wait for it rather than sample one instant.
+        let deadline = Instant::now() + Duration::from_secs(5);
+        let mut model_available = false;
+        while !model_available && Instant::now() < deadline {
+            model_available = session.model_operation.try_lock().is_ok();
+            thread::sleep(Duration::from_millis(1));
+        }
+        assert!(
+            model_available,
+            "a reply must not keep the model while the input queue is full"
+        );
         gate_tx.send(()).unwrap();
         apply.join().unwrap();
         done_rx.recv_timeout(Duration::from_secs(10)).unwrap();

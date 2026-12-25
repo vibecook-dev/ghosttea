@@ -5,7 +5,9 @@
  * `native/ghostty.lock.json`. Targets differ in how they are produced:
  *
  * - `container` targets cross-compile inside the pinned Linux builder image,
- *   which is fully hermetic and is how the macOS artifact is produced;
+ *   which is fully hermetic and is how the macOS and Linux artifacts are
+ *   produced. The macOS archive is then finished with Apple's tools; a Linux
+ *   archive leaves the container finished;
  * - `native` targets build on a matching host because Zig cannot supply the
  *   toolchain hermetically. `x86_64-pc-windows-msvc` is native because
  *   Microsoft's CRT headers and import libraries are not redistributable, so
@@ -189,13 +191,15 @@ export function prepareGhosttySource(vendor) {
 }
 
 /**
- * The target this host builds when none is requested. A host with its own
- * native builder defaults to it; every other host defaults to the container
- * cross-build, which runs anywhere Docker does.
+ * The target a host builds and fetches when none is requested: the one that
+ * runs on it, and otherwise the first container cross-build, which runs
+ * anywhere Docker does. `hostArch` tells apart targets that share a platform.
  */
-export function defaultTarget() {
-  const native = Object.entries(targets).find(([, config]) => config.hostPlatform === process.platform);
-  if (native) return native[0];
+export function defaultTarget({ platform = process.platform, arch = process.arch } = {}) {
+  const own = Object.entries(targets).find(
+    ([, config]) => config.hostPlatform === platform && (config.hostArch ?? arch) === arch,
+  );
+  if (own) return own[0];
   const container = Object.entries(targets).find(([, config]) => config.build === "container");
   if (!container) throw new Error("ghostty.lock.json declares no container target");
   return container[0];
@@ -236,6 +240,17 @@ export function zigExecutable(target) {
 /** Per-target install tree, so one checkout can hold several platforms. */
 export function installPrefix(target) {
   return join(root, "native/build/ghostty", target);
+}
+
+/**
+ * Whether a target's archive is finished on macOS: Apple's linker rules need
+ * the reviewed libSystem override, and its archive is stripped by the pinned
+ * Xcode. An ELF archive needs neither. Zig leaves its debug info out
+ * (`zigStrip`), and compiler-rt's memory functions are weak there.
+ */
+export function needsAppleNormalizer(target) {
+  const config = targets[target];
+  return config.build === "container" && config.zigTarget.includes("-macos");
 }
 
 /** Bundle-relative path of the static archive Ghostty installs for a target. */

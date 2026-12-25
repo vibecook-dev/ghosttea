@@ -1131,35 +1131,19 @@ fn shaped_row_hash(text: &str, spans: &[StyleSpan], cells: Option<&[TerminalCell
 mod tests {
     use super::*;
 
-    fn system_monospace_resource() -> FontResource {
-        let mut database = Database::new();
-        database.load_system_fonts();
-        let face = database
-            .query(&Query {
-                families: &[Family::Monospace],
-                ..Query::default()
-            })
-            .or_else(|| {
-                database
-                    .faces()
-                    .find(|face| face.monospaced)
-                    .map(|face| face.id)
-            })
-            .expect("test host must provide a monospace font");
-        let (bytes, index) = database
-            .with_face_data(face, |bytes, index| (bytes.to_vec(), index))
-            .expect("test system font must be readable");
-        FontResource::new("test-monospace", bytes).with_face_index(index as usize)
-    }
-
-    pub(super) fn presentation_test_engine() -> TextEngine {
-        let mut fonts = FontResources::new(FontResource::new(
+    /// The repository's own monospace font: a machine's may cover no Latin letter at all.
+    fn monospace_resource() -> FontResource {
+        FontResource::new(
             "JetBrainsMonoNerdFont-Regular.ttf",
             include_bytes!(
                 "../../../../../apple/GhostteaKit/Sources/GhostteaFontProof/Resources/Fonts/JetBrainsMonoNerdFont-Regular.ttf"
             )
             .to_vec(),
-        ));
+        )
+    }
+
+    pub(super) fn presentation_test_engine() -> TextEngine {
+        let mut fonts = FontResources::new(monospace_resource());
         fonts.fallbacks = vec![
             FontResource::new(
                 "NotoColorEmoji.ttf",
@@ -1378,12 +1362,8 @@ mod tests {
             line_height_px: 20.0,
             baseline_px: 15.0,
         };
-        let mut engine = TextEngine::from_fonts(
-            FontResources::new(system_monospace_resource()),
-            metrics,
-            3.0,
-        )
-        .unwrap();
+        let mut engine =
+            TextEngine::from_fonts(FontResources::new(monospace_resource()), metrics, 3.0).unwrap();
 
         assert_eq!(engine.font_mode(), FontMode::Bundled);
         assert_eq!(engine.metrics(), metrics);
@@ -1405,7 +1385,7 @@ mod tests {
         );
         assert!(
             TextEngine::from_fonts(
-                FontResources::new(system_monospace_resource()),
+                FontResources::new(monospace_resource()),
                 TextMetrics {
                     cell_width_px: 0.0,
                     ..TextMetrics::default()
@@ -1419,7 +1399,7 @@ mod tests {
     #[cfg(feature = "fixture")]
     #[test]
     fn normalized_fixture_is_repeatable_for_the_same_font_bytes() {
-        let font = system_monospace_resource();
+        let font = monospace_resource();
         let cases = [ShapingFixtureCase {
             name: "mixed".into(),
             text: "ffi e\u{301} 0123".into(),

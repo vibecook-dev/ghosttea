@@ -82,50 +82,96 @@
           "zigDistribution": "windowsX8664",
           "hostPlatform": "win32",
           "libraryPath": "lib/ghostty-vt-static.lib"
+        },
+        "x86_64-unknown-linux-gnu": {
+          "zigTarget": "x86_64-linux-gnu.2.35",
+          "zigCpu": "baseline",
+          "zigStrip": true,
+          "build": "container",
+          "zigDistribution": "linuxAarch64",
+          "hostPlatform": "linux",
+          "hostArch": "x64",
+          "libraryPath": "lib/libghostty-vt.a"
+        },
+        "aarch64-unknown-linux-gnu": {
+          "zigTarget": "aarch64-linux-gnu.2.35",
+          "zigCpu": "baseline",
+          "zigStrip": true,
+          "build": "container",
+          "zigDistribution": "linuxAarch64",
+          "hostPlatform": "linux",
+          "hostArch": "arm64",
+          "libraryPath": "lib/libghostty-vt.a"
         }
       }
     },
-    "digest": "18e09ae6cb6a3a0717c5db86e726adf47021e3b3788a02ed430a08b7b4290393"
+    "digest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692"
   },
   "targets": {
     "aarch64-apple-darwin": {
-      "sourceDigest": "18e09ae6cb6a3a0717c5db86e726adf47021e3b3788a02ed430a08b7b4290393",
-      "release": "ghostty-vt-18e09ae6cb6a",
-      "filename": "ghostty-vt-18e09ae6cb6a-aarch64-apple-darwin.tar",
-      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-18e09ae6cb6a/ghostty-vt-18e09ae6cb6a-aarch64-apple-darwin.tar",
-      "sha256": "f7c10fc6357ff5a124a69b8df221aa819564c504e98651eae40947c5b384924d",
-      "size": 3770880,
+      "sourceDigest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692",
+      "release": "ghostty-vt-ca447fd0a9cb",
+      "filename": "ghostty-vt-ca447fd0a9cb-aarch64-apple-darwin.tar",
+      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-ca447fd0a9cb/ghostty-vt-ca447fd0a9cb-aarch64-apple-darwin.tar",
+      "sha256": "51f9658d6ace8747adf2deef3bdd898a9145be73a50de92e0f28e58ceec980d8",
+      "size": 3771392,
       "libraryPath": "lib/libghostty-vt.a",
-      "librarySha256": "254727cdbe43cd9066f2bf11fbb86c9edc529d19ed80a0fe89d0f9346e93c2a0",
+      "librarySha256": "b93cc51b89d168f7ff84c088bedb6994ff5af194d7033209f676dc7292069db0",
       "headersSha256": "93d2be5aa31a665efcd50cf251a494bebc77f2336fbab5b5e78b10606dda7d97",
       "reproducible": false,
-      "candidateRunId": 42756660460
+      "candidateRunId": 51710917539
     },
     "x86_64-pc-windows-msvc": {
-      "sourceDigest": "18e09ae6cb6a3a0717c5db86e726adf47021e3b3788a02ed430a08b7b4290393",
-      "release": "ghostty-vt-18e09ae6cb6a",
-      "filename": "ghostty-vt-18e09ae6cb6a-x86_64-pc-windows-msvc.tar",
-      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-18e09ae6cb6a/ghostty-vt-18e09ae6cb6a-x86_64-pc-windows-msvc.tar",
-      "sha256": "cc1a3d276a2001e02d87e942fcaf2addbacedc2c9b8a4beaffd0aa5589215f64",
-      "size": 13927936,
+      "sourceDigest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692",
+      "release": "ghostty-vt-ca447fd0a9cb",
+      "filename": "ghostty-vt-ca447fd0a9cb-x86_64-pc-windows-msvc.tar",
+      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-ca447fd0a9cb/ghostty-vt-ca447fd0a9cb-x86_64-pc-windows-msvc.tar",
+      "sha256": "c07dc60586b867de244f77e92d915c61626f3053547a1a2246d48875b17acdf8",
+      "size": 13928448,
       "libraryPath": "lib/ghostty-vt-static.lib",
-      "librarySha256": "aad2fb20e4375c43b1707f5d5ae1da72d186ca7d0911a3c7df27f4b47ec4a3b5",
+      "librarySha256": "0aeca642a0307b78ea9c6aa51d8903c2c41857476b0cb53effd14d574a4284a4",
       "headersSha256": "93d2be5aa31a665efcd50cf251a494bebc77f2336fbab5b5e78b10606dda7d97",
       "reproducible": false,
-      "candidateRunId": 42756660460
+      "candidateRunId": 51710917539
     },
     "x86_64-pc-windows-msvc-crt-static": {
-      "sourceDigest": "18e09ae6cb6a3a0717c5db86e726adf47021e3b3788a02ed430a08b7b4290393",
-      "release": "ghostty-vt-18e09ae6cb6a",
-      "filename": "ghostty-vt-18e09ae6cb6a-x86_64-pc-windows-msvc-crt-static.tar",
-      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-18e09ae6cb6a/ghostty-vt-18e09ae6cb6a-x86_64-pc-windows-msvc-crt-static.tar",
-      "sha256": "9549af31ae9d8e787cdce47c8a07fd59d4f1d652262803af379ab740ce9090b3",
-      "size": 13929984,
+      "sourceDigest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692",
+      "release": "ghostty-vt-ca447fd0a9cb",
+      "filename": "ghostty-vt-ca447fd0a9cb-x86_64-pc-windows-msvc-crt-static.tar",
+      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-ca447fd0a9cb/ghostty-vt-ca447fd0a9cb-x86_64-pc-windows-msvc-crt-static.tar",
+      "sha256": "6ac876096b76788a9642ea19d007592a8a7275fe1f409cff09cb4a3609c956a1",
+      "size": 13930496,
       "libraryPath": "lib/ghostty-vt-static.lib",
-      "librarySha256": "1d71132f0c0f3ee99196e3b0a222205ec5ef4b07a5071846bf3cc8efb095144a",
+      "librarySha256": "78c527a9d8e889879e64a7cbef19bd0104541d10b928b33f9c6611be247d138a",
       "headersSha256": "93d2be5aa31a665efcd50cf251a494bebc77f2336fbab5b5e78b10606dda7d97",
       "reproducible": false,
-      "candidateRunId": 42756660460
+      "candidateRunId": 51710917539
+    },
+    "x86_64-unknown-linux-gnu": {
+      "sourceDigest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692",
+      "release": "ghostty-vt-ca447fd0a9cb",
+      "filename": "ghostty-vt-ca447fd0a9cb-x86_64-unknown-linux-gnu.tar",
+      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-ca447fd0a9cb/ghostty-vt-ca447fd0a9cb-x86_64-unknown-linux-gnu.tar",
+      "sha256": "6c84f9427873cd1f95aea516b42995bc275a2b0cae72a8da472bb325ad44c66e",
+      "size": 6369280,
+      "libraryPath": "lib/libghostty-vt.a",
+      "librarySha256": "29aad66049e05959cdc989732ee9490e72a9cf5052d4430f6a83a9936519040c",
+      "headersSha256": "93d2be5aa31a665efcd50cf251a494bebc77f2336fbab5b5e78b10606dda7d97",
+      "reproducible": false,
+      "candidateRunId": 51710917539
+    },
+    "aarch64-unknown-linux-gnu": {
+      "sourceDigest": "ca447fd0a9cb6c143ced66a9d10e6890908e69ee83cdb0da6ef151e289789692",
+      "release": "ghostty-vt-ca447fd0a9cb",
+      "filename": "ghostty-vt-ca447fd0a9cb-aarch64-unknown-linux-gnu.tar",
+      "url": "https://github.com/vibecook-dev/ghosttea/releases/download/ghostty-vt-ca447fd0a9cb/ghostty-vt-ca447fd0a9cb-aarch64-unknown-linux-gnu.tar",
+      "sha256": "65fb11dbeee2efba5aae6a698b06c0e52adbe204e9ab325f1adc0f90e370763b",
+      "size": 5122560,
+      "libraryPath": "lib/libghostty-vt.a",
+      "librarySha256": "018c04a820ace964a1db85d0a7275281a9eecc6cba719a184507e75d55a37932",
+      "headersSha256": "93d2be5aa31a665efcd50cf251a494bebc77f2336fbab5b5e78b10606dda7d97",
+      "reproducible": false,
+      "candidateRunId": 51710917539
     }
   }
 }

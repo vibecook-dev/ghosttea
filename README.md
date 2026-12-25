@@ -184,7 +184,7 @@ Ten npm packages, seven crates and the Swift package share one version. [PUBLISH
 
 ## Status
 
-- **macOS and Windows** are release-gated in CI. Prebuilt binaries cover Apple silicon and x64 Windows only: there is no Intel Mac, arm64 Windows or Linux build yet.
+- **macOS, Windows and Linux** are release-gated in CI. The Rust crates link a prebuilt terminal library on Apple silicon, on x64 Windows, and on x64 and arm64 Linux with glibc 2.35 or newer (Ubuntu 22.04). The prebuilt daemon on npm covers Apple silicon and x64 Windows only. There is no Intel Mac or arm64 Windows build yet.
 - **iOS** is implemented and tested on devices. Release qualification is still open; see the [qualification record](apple/GhostteaKit/Compatibility/release-hardening.md).
 - **SSH** exists on iOS only, and is not approved for production yet.
 - **Images** (the Kitty graphics protocol) are not implemented.

@@ -807,6 +807,15 @@ fn load_config_with_override(
 }
 
 pub fn standard_config_paths(options: &ConfigLoadOptions) -> Vec<PathBuf> {
+    standard_config_paths_under(options, env_path("XDG_CONFIG_HOME"))
+}
+
+/// `host_xdg` is this machine's `XDG_CONFIG_HOME`, which some hosts set and
+/// others do not. A test names it rather than inheriting its runner's.
+fn standard_config_paths_under(
+    options: &ConfigLoadOptions,
+    host_xdg: Option<PathBuf>,
+) -> Vec<PathBuf> {
     if !options.load_default_files {
         return Vec::new();
     }
@@ -814,11 +823,7 @@ pub fn standard_config_paths(options: &ConfigLoadOptions) -> Vec<PathBuf> {
     let xdg = options
         .xdg_config_home
         .clone()
-        .or_else(|| {
-            env::var_os("XDG_CONFIG_HOME")
-                .filter(|value| !value.is_empty())
-                .map(PathBuf::from)
-        })
+        .or(host_xdg)
         .or_else(|| {
             if options.windows {
                 options.local_app_data.clone().or_else(|| {
@@ -3093,10 +3098,19 @@ mod tests {
         };
 
         assert_eq!(
-            standard_config_paths(&options),
+            standard_config_paths_under(&options, None),
             [
                 local_app_data.join("ghostty/config"),
                 local_app_data.join("ghostty/config.ghostty"),
+            ]
+        );
+        // A host that sets XDG_CONFIG_HOME, as GitHub's Linux runners do, means it.
+        let xdg = temporary.path().join("xdg");
+        assert_eq!(
+            standard_config_paths_under(&options, Some(xdg.clone())),
+            [
+                xdg.join("ghostty/config"),
+                xdg.join("ghostty/config.ghostty")
             ]
         );
     }

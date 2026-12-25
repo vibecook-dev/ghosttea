@@ -153,6 +153,9 @@ sequence in the root Zig object. The Windows archives are also host-built
 against MSVC and the Windows SDK, one per C runtime (`x86_64-pc-windows-msvc`
 for `/MD`, `x86_64-pc-windows-msvc-crt-static` for `/MT`), and packaging
 refuses a Windows library whose objects are stamped for the other runtime.
+The two Linux archives (`x86_64-unknown-linux-gnu` and
+`aarch64-unknown-linux-gnu`) come from the same container as macOS, against the
+glibc floor their Zig target states, and skip the normalizer.
 Every target is therefore an immutable CI candidate: dispatch
 `.github/workflows/ghostty-vt-artifact.yml` from the reviewed release branch and
 copy each complete result plus their shared `candidateRunId` into the manifest.

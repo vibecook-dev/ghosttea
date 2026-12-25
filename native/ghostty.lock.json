@@ -80,6 +80,28 @@
       "hostPlatform": "win32",
       "libraryPath": "lib/ghostty-vt-static.lib",
       "reproducible": false
+    },
+    "x86_64-unknown-linux-gnu": {
+      "zigTarget": "x86_64-linux-gnu.2.35",
+      "zigCpu": "baseline",
+      "zigStrip": true,
+      "build": "container",
+      "zigDistribution": "linuxAarch64",
+      "hostPlatform": "linux",
+      "hostArch": "x64",
+      "libraryPath": "lib/libghostty-vt.a",
+      "reproducible": false
+    },
+    "aarch64-unknown-linux-gnu": {
+      "zigTarget": "aarch64-linux-gnu.2.35",
+      "zigCpu": "baseline",
+      "zigStrip": true,
+      "build": "container",
+      "zigDistribution": "linuxAarch64",
+      "hostPlatform": "linux",
+      "hostArch": "arm64",
+      "libraryPath": "lib/libghostty-vt.a",
+      "reproducible": false
     }
   },
   "appleBuilder": {
